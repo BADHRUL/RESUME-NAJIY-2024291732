@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family | NAJIY BADHRUL - IMD318</title>
+  <meta name="author" content="NAJIY BADHRUL BIN ISMAIL">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Homemade+Apple&family=Inter:wght@400;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --cream: #F1EBE3;
+  --peach: #6B4A35;
+  --peach-deep: #4A3022;
+  --peach-soft: #E8DDD2;
+  --ink: #1E1612;
+  --line: #D6C9BB;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: var(--peach-deep); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+header.site {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 18px 5vw; border-bottom: 1px solid var(--line);
+  background: var(--cream); position: sticky; top: 0; z-index: 30;
+}
+header.site .brand { font-weight: 600; text-decoration: none; color: var(--ink); }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+nav a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a.active { border-bottom-color: var(--peach); }
+#clock { font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--peach-deep); }
+
+main { padding: 0 5vw 60px; max-width: 1200px; margin: 0 auto; }
+section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+h1, h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; line-height: 1.1; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 20px; }
+h2 span { color: var(--peach-deep); }
+p { max-width: 62ch; margin-bottom: 14px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 14px; border: 1px solid var(--line); text-align: left; }
+th { background: var(--peach); color: #fff; }
+tr:nth-child(even) td { background: var(--peach-soft); }
+caption { caption-side:top; text-align:left; font-family:"Playfair Display",serif; font-size:1.2rem; padding-bottom:8px; }
+tfoot td { font-style:italic; }
+
+footer { background: var(--ink); color: var(--cream); padding: 28px 5vw; font-size: .9rem; }
+footer a { color: #D9B99B; }
+
+[data-theme="dark"] { --cream:#1E1612; --ink:#F1EBE3; --peach:#B58863; --peach-deep:#D9B99B; --peach-soft:#2E231C; --line:#44352B; }
+header.site .tools { display:flex; gap:8px; align-items:center; }
+.tool-btn { background:none; border:1px solid var(--ink); color:var(--ink); padding:4px 12px; border-radius:999px; cursor:pointer; font:inherit; font-size:.85rem; }
+.tool-btn:hover { background:var(--peach); color:#fff; border-color:var(--peach); }
+.page-title { padding:44px 0 10px; animation: fadeUp .7s ease both; }
+.page-title h1 { font-size:clamp(2.4rem,7vw,5rem); }
+img { max-width:100%; background:var(--peach-soft); }
+
+#toast { position:fixed; top:84px; right:20px; background:var(--peach-deep); color:#fff; padding:12px 20px; border-radius:6px; transform:translateX(130%); transition:transform .5s; z-index:60; }
+#toast.show { transform:none; }
+#topbtn { position:fixed; bottom:20px; right:20px; display:none; z-index:40; background:var(--cream); }
+#progress { position:fixed; top:0; left:0; height:4px; width:0; background:var(--peach); z-index:70; }
+#lightbox { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:50; cursor:zoom-out; }
+#lightbox.open { display:flex; } #lightbox img { max-width:90vw; max-height:85vh; border-radius: 6px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity:1; transform:none; }
+.pop-item { opacity:0; transform:scale(.92) translateY(16px); transition:opacity .55s ease, transform .55s cubic-bezier(.22, 1, .36, 1); }
+.pop-item.in { opacity:1; transform:scale(1) translateY(0); }
+
+body.text-only { background:#fff; color:#000; font-size:1.15rem; }
+body.text-only img { display:none; }
+body.text-only * { animation:none !important; transition:none !important; }
+body.text-only .reveal, body.text-only .pop-item { opacity:1; transform:none; }
+
+.frame { border:6px solid var(--peach); background:var(--peach-soft); padding:10px; box-shadow:8px 8px 0 var(--line); margin:0; transition:transform .3s; cursor: zoom-in; }
+.frame img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; }
+.frame figcaption { text-align:center; font-family:"Playfair Display",serif; font-size:1rem; padding-top:10px; }
+.frames { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:26px; }
+.frames .frame:nth-child(odd) { transform:rotate(-1.5deg); }
+.frames .frame:nth-child(even) { transform:rotate(1.5deg); }
+.frames .frame:hover { transform:rotate(0) scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .reveal, .pop-item { opacity:1; transform:none; } }
+
+/* Page Transition & Section Target Pulse */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main { animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+body.page-exit main {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+@keyframes sectionPulse {
+  0%   { background-color: rgba(107, 74, 53, 0.22); border-radius: 12px; }
+  100% { background-color: transparent; }
+}
+section:target {
+  scroll-margin-top: 85px;
+  animation: sectionPulse 1.4s ease-out;
+}
+
+
+.toc { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px; list-style:none; }
+.toc li { margin:0; }
+.toc a {
+  display:inline-block; background:var(--peach-soft); color:var(--ink);
+  border:1.5px solid var(--peach); padding:7px 16px; border-radius:999px;
+  text-decoration:none; font-size:.9rem; font-weight:600;
+  transition:background .25s, color .25s, transform .2s;
+}
+.toc a:hover { background:var(--peach); color:#fff; transform:translateY(-2px); }
+
+  </style>
+</head>
+<body id="top-of-page">
+  <div id="progress"></div>
+  <div id="toast" role="status">Meet my lovely family!</div>
+  <header class="site">
+    <a class="brand" href="index.html">NAJIY BADHRUL</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="biodata.html">Biodata</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a class="active" href="family.html">Family</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="sitemap.html">Site Map</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <span id="clock"></span>
+      <button class="tool-btn" id="themeBtn" type="button">Theme</button>
+      <button class="tool-btn" id="textBtn" type="button">Text only</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title"><h1>Family</h1><p>The family I love.</p></div>
+    <ul class="toc"><li><a href="#members">Family members</a></li><li><a href="#photos">Family photos</a></li></ul>
+
+    <section id="members">
+      <h2>Family <span>members</span></h2>
+      <div class="pop-item">
+        <table>
+          <caption>List of family members</caption>
+          <thead><tr><th>Relationship</th><th>Name</th></tr></thead>
+          <tbody>
+            <tr><td>Father</td><td>ISMAIL BIN ABDULLAH</td></tr>
+            <tr><td>Mother</td><td>ROSLIZA BINTI AHMAD</td></tr>
+            <tr><td rowspan="3">Siblings</td><td>NOREEN NURIMAN BINTI ISMAIL</td></tr>
+            <tr><td>ARINA BINTI ISMAIL</td></tr>
+            <tr><td>NAJIY BADHRUL BIN ISMAIL</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">Total: 5 people</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section id="photos">
+      <h2>Family <span>photos</span></h2>
+      <p>Click any photo to enlarge it.</p>
+      <div class="frames">
+        <figure class="frame pop-item"><img src="images/gunungledang.jpeg" alt="Father - Ismail bin Abdullah"><figcaption>Father - Ismail bin Abdullah</figcaption></figure>
+        <figure class="frame pop-item"><img src="images/IBUKU.jpeg" alt="Mother - Rosliza binti Ahmad"><figcaption>Mother - Rosliza binti Ahmad</figcaption></figure>
+        <figure class="frame pop-item"><img src="images/KAKIN.jpeg" alt="Sister - Noreen Nuriman binti Ismail"><figcaption>Sister - Noreen Nuriman binti Ismail</figcaption></figure>
+        <figure class="frame pop-item"><img src="images/NANA.jpeg" alt="Sister - Arina binti Ismail"><figcaption>Sister - Arina binti Ismail</figcaption></figure>
+        <figure class="frame pop-item"><img src="images/NAJIY.jpeg" alt="Me - Najiy Badhrul"><figcaption>Me - Najiy Badhrul Bin Ismail</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <button class="tool-btn" id="topbtn" type="button">&uarr; Top</button>
+  <footer>
+    <p>&copy; 2026 NAJIY BADHRUL BIN ISMAIL (UiTM ID: 2024291732). This website was built by myself using a text editor for the IMD318 assignment, UiTM.</p>
+    <p>Contact: <a href="mailto:2024291732@student.uitm.edu.my">2024291732@student.uitm.edu.my</a> &middot; <a href="tel:+60104690024">+60 10-469 0024</a></p>
+    <p>Created: 20 November 2026 &middot; Last updated: <span id="updated">-</span></p>
+  </footer>
+
+  <div id="lightbox"><img src="" alt="Enlarged family photo"></div>
+
+  <script>
+function updateClock() {
+  const el = document.getElementById("clock");
+  if (el) el.textContent = new Date().toLocaleTimeString("en-MY");
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const upd = document.getElementById("updated");
+if (upd) upd.textContent = new Date(document.lastModified).toLocaleDateString("en-GB");
+
+const root = document.documentElement;
+try { if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark"; } catch (e) {}
+document.getElementById("themeBtn")?.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+
+try { if (localStorage.getItem("textOnly") === "1") document.body.classList.add("text-only"); } catch (e) {}
+document.getElementById("textBtn")?.addEventListener("click", () => {
+  const on = document.body.classList.toggle("text-only");
+  try { localStorage.setItem("textOnly", on ? "1" : "0"); } catch (e) {}
+});
+
+const toast = document.getElementById("toast");
+if (toast) { setTimeout(() => toast.classList.add("show"), 500); setTimeout(() => toast.classList.remove("show"), 3500); }
+
+const bar = document.getElementById("progress"), topBtn = document.getElementById("topbtn");
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (bar) bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  if (topBtn) topBtn.style.display = scrollY > 400 ? "block" : "none";
+});
+topBtn?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll("main section").forEach(s => { s.classList.add("reveal"); io.observe(s); });
+document.querySelectorAll(".pop-item").forEach((el, idx) => {
+  el.style.transitionDelay = (idx % 5) * 90 + "ms";
+  io.observe(el);
+});
+
+const lb = document.getElementById("lightbox");
+document.querySelectorAll(".frames img").forEach(img => img.addEventListener("click", () => {
+  lb.querySelector("img").src = img.src; lb.classList.add("open");
+}));
+lb?.addEventListener("click", () => lb.classList.remove("open"));
+
+document.querySelectorAll('a[href$=".html"]').forEach(link => {
+  link.addEventListener('click', function (e) {
+    const target = this.getAttribute('href');
+    if (!target || this.target === '_blank') return;
+    e.preventDefault();
+    document.body.classList.add('page-exit');
+    setTimeout(() => { window.location.href = target; }, 240);
+  });
+});
+
+  </script>
+</body>
+</html>

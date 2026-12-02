@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biodata | NAJIY BADHRUL - IMD318</title>
+  <meta name="author" content="NAJIY BADHRUL BIN ISMAIL">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Homemade+Apple&family=Inter:wght@400;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --cream: #F1EBE3;
+  --peach: #6B4A35;
+  --peach-deep: #4A3022;
+  --peach-soft: #E8DDD2;
+  --ink: #1E1612;
+  --line: #D6C9BB;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: var(--peach-deep); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+header.site {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 18px 5vw; border-bottom: 1px solid var(--line);
+  background: var(--cream); position: sticky; top: 0; z-index: 30;
+}
+header.site .brand { font-weight: 600; text-decoration: none; color: var(--ink); }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+nav a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a.active { border-bottom-color: var(--peach); }
+#clock { font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--peach-deep); }
+
+main { padding: 0 5vw 60px; max-width: 1200px; margin: 0 auto; }
+section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+h1, h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; line-height: 1.1; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 20px; }
+h2 span { color: var(--peach-deep); }
+p { max-width: 62ch; margin-bottom: 14px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 14px; border: 1px solid var(--line); text-align: left; }
+th { background: var(--peach); color: #fff; }
+tr:nth-child(even) td { background: var(--peach-soft); }
+
+.bio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 32px;
+  align-items: center;
+}
+.bio-grid p { max-width: 100%; }
+.frame.frame-left {
+  width: 240px;
+  animation: none;
+  transform: rotate(-1.5deg);
+}
+.frame.frame-left img { aspect-ratio: 4/5; }
+.frame.frame-left:hover { transform: rotate(0deg) scale(1.03); }
+}
+.frame {
+  border: 6px solid var(--peach);
+  background: var(--peach-soft);
+  padding: 10px;
+  box-shadow: 10px 10px 0 var(--line);
+  margin: 0;
+  transform: rotate(1.5deg);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.frame:hover { transform: rotate(0deg) scale(1.03); box-shadow: 14px 14px 0 var(--line); }
+.frame img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px; }
+.frame figcaption { text-align: center; font-family: "Playfair Display", serif; font-size: 1rem; padding-top: 10px; color: var(--peach-deep); }
+.frame.frame-left { transform: rotate(-1.5deg); }
+.frame.frame-left:hover { transform: rotate(0deg) scale(1.03); }
+
+footer { background: var(--ink); color: var(--cream); padding: 28px 5vw; font-size: .9rem; }
+footer a { color: #D9B99B; }
+
+[data-theme="dark"] { --cream:#1E1612; --ink:#F1EBE3; --peach:#B58863; --peach-deep:#D9B99B; --peach-soft:#2E231C; --line:#44352B; }
+header.site .tools { display:flex; gap:8px; align-items:center; }
+.tool-btn { background:none; border:1px solid var(--ink); color:var(--ink); padding:4px 12px; border-radius:999px; cursor:pointer; font:inherit; font-size:.85rem; }
+.tool-btn:hover { background:var(--peach); color:#fff; border-color:var(--peach); }
+.page-title { padding:44px 0 10px; animation: fadeUp .7s ease both; }
+.page-title h1 { font-size:clamp(2.4rem,7vw,5rem); }
+.toc { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px; list-style:none; }
+.toc li { margin:0; }
+.toc a {
+  display:inline-block; background:var(--peach-soft); color:var(--ink);
+  border:1.5px solid var(--peach); padding:7px 16px; border-radius:999px;
+  text-decoration:none; font-size:.9rem; font-weight:600;
+  transition:background .25s, color .25s, transform .2s;
+}
+.toc a:hover { background:var(--peach); color:#fff; transform:translateY(-2px); }
+img { max-width:100%; background:var(--peach-soft); }
+mark { background:var(--peach-soft); color:var(--ink); padding:0 4px; }
+pre { background:var(--peach-soft); border-left:4px solid var(--peach); padding:16px; font-family:Consolas,monospace; white-space:pre-wrap; margin-bottom:14px; border-radius:0 8px 8px 0; }
+abbr { text-decoration:underline dotted; cursor:help; }
+caption { caption-side:top; text-align:left; font-family:"Playfair Display",serif; font-size:1.2rem; padding-bottom:8px; }
+#toast { position:fixed; top:84px; right:20px; background:var(--peach-deep); color:#fff; padding:12px 20px; border-radius:6px; transform:translateX(130%); transition:transform .5s; z-index:60; }
+#toast.show { transform:none; }
+#topbtn { position:fixed; bottom:20px; right:20px; display:none; z-index:40; background:var(--cream); }
+#progress { position:fixed; top:0; left:0; height:4px; width:0; background:var(--peach); z-index:70; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity:1; transform:none; }
+.pop-item { opacity:0; transform:scale(.92) translateY(16px); transition:opacity .55s ease, transform .55s cubic-bezier(.22, 1, .36, 1); }
+.pop-item.in { opacity:1; transform:scale(1) translateY(0); }
+
+body.text-only { background:#fff; color:#000; font-size:1.15rem; }
+body.text-only img, body.text-only .frame { display:none; }
+body.text-only .bio-grid { grid-template-columns:1fr; }
+body.text-only * { animation:none !important; transition:none !important; }
+body.text-only .reveal, body.text-only .pop-item { opacity:1; transform:none; }
+
+ol.hobby-cards { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; counter-reset:hobby; margin:0 0 16px; }
+ol.hobby-cards li { margin:0; counter-increment:hobby; position:relative; overflow:hidden; background:var(--peach-soft); border:1px solid var(--line); border-radius:10px; padding:28px 24px 24px; transition:transform .3s, box-shadow .3s; cursor:pointer; min-height:270px; }
+ol.hobby-cards li::before { content:"0" counter(hobby); position:absolute; top:-6px; right:14px; font-family:"Anton",Impact,sans-serif; font-size:5rem; line-height:1; color:var(--peach); opacity:.25; }
+ol.hobby-cards li:hover { transform:translateY(-6px); box-shadow:0 12px 24px rgba(30,22,18,.18); }
+ol.hobby-cards li:first-child { background:var(--peach); color:#fff; }
+ol.hobby-cards li:first-child::before { color:#fff; opacity:.3; }
+ol.hobby-cards .hobby-icon { font-size:2rem; display:block; margin-bottom:8px; }
+ol.hobby-cards h3 { font-family:"Playfair Display",serif; font-size:1.4rem; margin-bottom:6px; }
+ol.hobby-cards p { margin:0; }
+
+.hobby-front { display:block; transition:opacity .35s, transform .35s; }
+.hobby-back { position:absolute; inset:0; opacity:0; transform:rotateY(90deg) scale(.9); transition:opacity .35s, transform .35s; z-index:2; }
+.hobby-back img { width:100%; height:100%; object-fit:cover; display:block; }
+.hint { display:block; margin-top:14px; font-size:.8rem; opacity:.75; }
+.hobby-back .hint { position:absolute; left:0; right:0; bottom:0; margin:0; padding:26px 12px 10px; color:#fff; text-align:center; background:linear-gradient(transparent, rgba(0,0,0,.65)); }
+ol.hobby-cards li.flipped .hobby-front { opacity:0; transform:rotateY(-90deg) scale(.9); }
+ol.hobby-cards li.flipped .hobby-back { opacity:1; transform:none; }
+
+@media (max-width: 820px) {
+  .bio-grid { grid-template-columns: 1fr; }
+  .frame { max-width: 280px; margin: 10px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal, .pop-item { opacity:1; transform:none; } }
+
+/* Page Transition & Section Target Pulse */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main { animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+body.page-exit main {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+@keyframes sectionPulse {
+  0%   { background-color: rgba(107, 74, 53, 0.22); border-radius: 12px; }
+  100% { background-color: transparent; }
+}
+section:target {
+  scroll-margin-top: 85px;
+  animation: sectionPulse 1.4s ease-out;
+}
+
+
+@keyframes framePop {
+  from { opacity: 0; transform: translateX(40px) scale(0.9) rotate(4deg); }
+  to   { opacity: 1; transform: translateX(0) scale(1) rotate(1.5deg); }
+}
+.frame { animation: framePop 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+
+  </style>
+</head>
+<body id="top-of-page">
+  <div id="progress"></div>
+  <div id="toast" role="status">Welcome to my biodata!</div>
+  <header class="site">
+    <a class="brand" href="index.html">NAJIY BADHRUL</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="biodata.html">Biodata</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="sitemap.html">Site Map</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <span id="clock"></span>
+      <button class="tool-btn" id="themeBtn" type="button">Theme</button>
+      <button class="tool-btn" id="textBtn" type="button">Text only</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title"><h1>Biodata</h1><p>My personal information.</p></div>
+    <ul class="toc"><li><a href="#maklumat">Information</a></li><li><a href="#format">About me</a></li><li><a href="#hobi">Hobbies</a></li></ul>
+
+    <section id="maklumat">
+      <h2>Personal <span>Information</span></h2>
+      <div class="bio-grid">
+        <div class="pop-item">
+          <table>
+            <caption>Quick biodata</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Details</th></tr></thead>
+            <tbody>
+              <tr><td>Full name</td><td>NAJIY BADHRUL BIN ISMAIL</td></tr>
+              <tr><td>Date of birth</td><td>06 MARCH 2006</td></tr>
+              <tr><td>Place of birth</td><td>Hospital Pakar Sultanah Fatimah Jalan Salleh, Taman Utama Satu, 84000 Muar, Johor Darul Ta'zim, Malaysia</td></tr>
+              <tr><td>Programme</td><td>Diploma In Information Management (<abbr title="Universiti Teknologi MARA">UiTM</abbr>)</td></tr>
+              <tr><td>Student ID</td><td>2024291732</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="frame">
+          <img src="images/RAYA2026.jpeg" alt="Portrait of Najiy Badhrul">
+          <figcaption>Najiy Badhrul &middot; Born 2006</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="format">
+      <h2>About <span>me</span></h2>
+      <div class="bio-grid">
+        <div>
+          <p>Hello! I am a 5<sup>th</sup>-semester student pursuing a <b>Diploma in Information Management</b> at <span style="color:#6B4A35"><b>UiTM Cawangan Johor</b></span>. Originally from Muar, Johor, I am someone who enjoys blending creativity with structured work, whether it is acting on stage with the <i>Performing Art Club</i>, volunteering at book fairs, or learning how to build websites from scratch.</p>
+          <p>Outside of classes, I believe in keeping a healthy balance between study and <mark>personal growth</mark>. In my free time, you will usually find me <u>practising guitar chords</u>, diving into a good horror novel, or unwinding with video games while staying hydrated with plenty of H<sub>2</sub>O!</p>
+          <pre class="pop-item">My motto:
+  "Learn today,
+   succeed tomorrow."</pre>
+        </div>
+
+        <figure class="frame frame-left pop-item">
+          <img src="images/Superman.jpeg" alt="Najiy Badhrul">
+          <figcaption></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="hobi">
+      <h2>My <span>hobbies</span></h2>
+      <p>My main hobbies, ranked by priority. Click any card to flip it.</p>
+      <ol class="hobby-cards">
+        <li class="pop-item" tabindex="0" role="button" aria-pressed="false" aria-label="Playing games - press to see photo"><span class="hobby-front"><span class="hobby-icon">&#127918;</span><h3>Playing games</h3><p>My number one way to relax, unwind and have fun.</p><small class="hint">Tap to see a photo</small></span><span class="hobby-back"><img src="images/ML.jpeg" alt="Playing games"><small class="hint">Tap to go back</small></span></li>
+        <li class="pop-item" tabindex="0" role="button" aria-pressed="false" aria-label="Reading horror novels - press to see photo"><span class="hobby-front"><span class="hobby-icon">&#128214;</span><h3>Reading horror novels</h3><p>I love a good scary story that keeps me turning the pages.</p><small class="hint">Tap to see a photo</small></span><span class="hobby-back"><img src="images/NOVEL.jpeg" alt="Reading horror novels"><small class="hint">Tap to go back</small></span></li>
+        <li class="pop-item" tabindex="0" role="button" aria-pressed="false" aria-label="Learning guitar - press to see photo"><span class="hobby-front"><span class="hobby-icon">&#127928;</span><h3>Learning guitar</h3><p>Still a beginner, but practising a little more every day.</p><small class="hint">Tap to see a photo</small></span><span class="hobby-back"><img src="images/GITAR.jpeg" alt="Learning guitar"><small class="hint">Tap to go back</small></span></li>
+      </ol>
+      <p><a href="#top-of-page">Back to top</a></p>
+    </section>
+  </main>
+
+  <button class="tool-btn" id="topbtn" type="button">&uarr; Top</button>
+  <footer>
+    <p>&copy; 2026 NAJIY BADHRUL BIN ISMAIL (UiTM ID: 2024291732). This website was built by myself using a text editor for the IMD318 assignment, UiTM.</p>
+    <p>Contact: <a href="mailto:2024291732@student.uitm.edu.my">2024291732@student.uitm.edu.my</a> &middot; <a href="tel:+60104690024">+60 10-469 0024</a></p>
+    <p>Created: 20 November 2026 &middot; Last updated: <span id="updated">-</span></p>
+  </footer>
+
+  <script>
+function updateClock() {
+  const el = document.getElementById("clock");
+  if (el) el.textContent = new Date().toLocaleTimeString("en-MY");
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const upd = document.getElementById("updated");
+if (upd) upd.textContent = new Date(document.lastModified).toLocaleDateString("en-GB");
+
+const root = document.documentElement;
+try { if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark"; } catch (e) {}
+document.getElementById("themeBtn")?.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+
+try { if (localStorage.getItem("textOnly") === "1") document.body.classList.add("text-only"); } catch (e) {}
+document.getElementById("textBtn")?.addEventListener("click", () => {
+  const on = document.body.classList.toggle("text-only");
+  try { localStorage.setItem("textOnly", on ? "1" : "0"); } catch (e) {}
+});
+
+const toast = document.getElementById("toast");
+if (toast) { setTimeout(() => toast.classList.add("show"), 500); setTimeout(() => toast.classList.remove("show"), 3500); }
+
+const bar = document.getElementById("progress"), topBtn = document.getElementById("topbtn");
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (bar) bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  if (topBtn) topBtn.style.display = scrollY > 400 ? "block" : "none";
+});
+topBtn?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll("main section").forEach(s => { s.classList.add("reveal"); io.observe(s); });
+document.querySelectorAll(".pop-item").forEach((el, idx) => {
+  el.style.transitionDelay = (idx % 4) * 90 + "ms";
+  io.observe(el);
+});
+
+document.querySelectorAll(".hobby-cards li").forEach(function (li) {
+  function flip() { li.setAttribute("aria-pressed", li.classList.toggle("flipped")); }
+  li.addEventListener("click", flip);
+  li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+});
+
+document.querySelectorAll('a[href$=".html"]').forEach(link => {
+  link.addEventListener('click', function (e) {
+    const target = this.getAttribute('href');
+    if (!target || this.target === '_blank') return;
+    e.preventDefault();
+    document.body.classList.add('page-exit');
+    setTimeout(() => { window.location.href = target; }, 240);
+  });
+});
+
+  </script>
+</body>
+</html>

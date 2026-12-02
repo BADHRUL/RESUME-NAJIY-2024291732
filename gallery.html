@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | NAJIY BADHRUL - IMD318</title>
+  <meta name="author" content="NAJIY BADHRUL BIN ISMAIL">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Homemade+Apple&family=Inter:wght@400;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --cream: #F1EBE3;
+  --peach: #6B4A35;
+  --peach-deep: #4A3022;
+  --peach-soft: #E8DDD2;
+  --ink: #1E1612;
+  --line: #D6C9BB;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: var(--peach-deep); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+header.site {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 18px 5vw; border-bottom: 1px solid var(--line);
+  background: var(--cream); position: sticky; top: 0; z-index: 30;
+}
+header.site .brand { font-weight: 600; text-decoration: none; color: var(--ink); }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+nav a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a.active { border-bottom-color: var(--peach); }
+#clock { font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--peach-deep); }
+
+main { padding: 0 5vw 60px; max-width: 1200px; margin: 0 auto; }
+section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+h1, h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; line-height: 1.1; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 20px; }
+h2 span { color: var(--peach-deep); }
+p { max-width: 62ch; margin-bottom: 14px; }
+
+/* ----- Polaroid Frame Style (Photos & Videos) ----- */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px;
+}
+.grid .polaroid {
+  flex: 0 1 240px;
+  max-width: 260px;
+}
+.polaroid {
+  background: #FAF6F0;
+  color: #1E1612;
+  padding: 12px 12px 24px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(30,22,18,.15);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+[data-theme="dark"] .polaroid {
+  background: #EDE4D8;
+  color: #1E1612;
+}
+.polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+.polaroid:nth-child(even) { transform: rotate(1.5deg); }
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.04) translateY(-4px);
+  box-shadow: 0 16px 30px rgba(30,22,18,.25);
+  z-index: 2;
+}
+.polaroid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  cursor: zoom-in;
+  display: block;
+  border: 1px solid rgba(0,0,0,.08);
+}
+.polaroid figcaption {
+  font-family: "Homemade Apple", cursive;
+  font-size: .88rem;
+  text-align: center;
+  padding-top: 14px;
+  line-height: 1.4;
+  color: #2D221B;
+}
+
+/* ----- Video Polaroid Grid (Just nice size) ----- */
+.video-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+.video-grid .polaroid {
+  flex: 0 1 420px;
+}
+.polaroid video {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+  background: #000;
+  border: 1px solid rgba(0,0,0,.1);
+}
+
+/* ----- Favorite Song + Spinning Vinyl Record ----- */
+.song-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  align-items: center;
+  background: var(--peach-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+}
+.vinyl-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.vinyl {
+  width: 185px;
+  height: 185px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, var(--cream) 0 10px, var(--peach) 11px 32px, #191513 33px 100%),
+    repeating-radial-gradient(circle at center, rgba(255,255,255,.07) 0 2px, transparent 2px 6px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.32), inset 0 0 0 4px #2B2420;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spinVinyl 6s linear infinite;
+}
+.vinyl::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.vinyl-label {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--peach);
+  border: 3px solid var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 1;
+}
+.vinyl-label::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cream);
+  position: absolute;
+}
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.vinyl-note {
+  font-size: .82rem;
+  color: var(--peach-deep);
+  font-weight: 600;
+}
+.spotify-box iframe {
+  width: 100%;
+  height: 152px;
+  border-radius: 12px;
+  border: 0;
+  display: block;
+}
+
+footer { background: var(--ink); color: var(--cream); padding: 28px 5vw; font-size: .9rem; }
+footer a { color: #D9B99B; }
+
+[data-theme="dark"] { --cream:#1E1612; --ink:#F1EBE3; --peach:#B58863; --peach-deep:#D9B99B; --peach-soft:#2E231C; --line:#44352B; }
+header.site .tools { display:flex; gap:8px; align-items:center; }
+.tool-btn { background:none; border:1px solid var(--ink); color:var(--ink); padding:4px 12px; border-radius:999px; cursor:pointer; font:inherit; font-size:.85rem; }
+.tool-btn:hover { background:var(--peach); color:#fff; border-color:var(--peach); }
+.page-title { padding:44px 0 10px; animation: fadeUp .7s ease both; }
+.page-title h1 { font-size:clamp(2.4rem,7vw,5rem); }
+.toc { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px; list-style:none; }
+.toc li { margin:0; }
+.toc a {
+  display:inline-block; background:var(--peach-soft); color:var(--ink);
+  border:1.5px solid var(--peach); padding:7px 16px; border-radius:999px;
+  text-decoration:none; font-size:.9rem; font-weight:600;
+  transition:background .25s, color .25s, transform .2s;
+}
+.toc a:hover { background:var(--peach); color:#fff; transform:translateY(-2px); }
+img { max-width:100%; background:var(--peach-soft); }
+#lightbox { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:50; cursor:zoom-out; }
+#lightbox.open { display:flex; } #lightbox img { max-width:90vw; max-height:88vh; border: 10px solid #FAF6F0; border-radius: 4px; }
+
+#toast { position:fixed; top:84px; right:20px; background:var(--peach-deep); color:#fff; padding:12px 20px; border-radius:6px; transform:translateX(130%); transition:transform .5s; z-index:60; }
+#toast.show { transform:none; }
+#topbtn { position:fixed; bottom:20px; right:20px; display:none; z-index:40; background:var(--cream); }
+#progress { position:fixed; top:0; left:0; height:4px; width:0; background:var(--peach); z-index:70; }
+#music { position:fixed; bottom:20px; left:20px; z-index:40; background:var(--cream); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity:1; transform:none; }
+.pop-item { opacity:0; transform:scale(.92) translateY(16px); transition:opacity .55s ease, transform .55s cubic-bezier(.22, 1, .36, 1); }
+.pop-item.in { opacity:1; transform:none; }
+
+body.text-only { background:#fff; color:#000; font-size:1.15rem; }
+body.text-only img, body.text-only video, body.text-only audio, body.text-only .vinyl, body.text-only #music { display:none; }
+body.text-only * { animation:none !important; transition:none !important; }
+body.text-only .reveal, body.text-only .pop-item { opacity:1; transform:none; }
+
+@media (max-width: 760px) {
+  .song-card { grid-template-columns: 1fr; text-align: center; }
+  .video-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .pop-item { opacity:1; transform:none; }
+  .vinyl { animation: none; }
+}
+
+/* Page Transition & Section Target Pulse */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main { animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+body.page-exit main {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+@keyframes sectionPulse {
+  0%   { background-color: rgba(107, 74, 53, 0.22); border-radius: 12px; }
+  100% { background-color: transparent; }
+}
+section:target {
+  scroll-margin-top: 85px;
+  animation: sectionPulse 1.4s ease-out;
+}
+
+  </style>
+</head>
+<body id="top-of-page">
+  <div id="progress"></div>
+  <div id="toast" role="status">Welcome to my gallery!</div>
+  <header class="site">
+    <a class="brand" href="index.html">NAJIY BADHRUL</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="biodata.html">Biodata</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a class="active" href="gallery.html">Gallery</a></li>
+        <li><a href="sitemap.html">Site Map</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <span id="clock"></span>
+      <button class="tool-btn" id="themeBtn" type="button">Theme</button>
+      <button class="tool-btn" id="textBtn" type="button">Text only</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title"><h1>Gallery</h1><p>Polaroid memories, videos and music.</p></div>
+    <ul class="toc"><li><a href="#family-photos">Family</a></li><li><a href="#about-me">About me</a></li><li><a href="#song">Favorite song</a></li><li><a href="#video">Video</a></li></ul>
+
+    <section id="family-photos">
+      <h2>Family <span>photos</span></h2>
+      <p>Click a Polaroid photo to enlarge it.</p>
+      <div class="grid">
+        <figure class="polaroid pop-item"><img src="images/gunungledang.jpeg" alt="Gunung Ledang Trip"><figcaption>Gunung Ledang Trip</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/tudungnana.png" alt="Mother and Sister"><figcaption>Mother and Sister</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/klebang.jpeg" alt="First Time Go to Klebang"><figcaption>First Time Go to Klebang</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/cousin.jpeg" alt="Celebrate My Birthday With My Cousin"><figcaption>Birthday With My Cousin</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/birthayah.jpeg" alt="Celebrate My Father Birthday"><figcaption>Father's Birthday</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/raya2025.jpeg" alt="Eid Mubarak Picture With My Sister"><figcaption>Eid Mubarak With Sister</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="about-me">
+      <h2>About <span>me</span></h2>
+      <div class="grid">
+        <figure class="polaroid pop-item"><img src="images/birthday19th.jpeg" alt="My 19th birthday"><figcaption>My 19th birthday</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/afterbbaj.jpeg" alt="After BBAJ"><figcaption>After BBAJ</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/classc.jpeg" alt="With My Classmates"><figcaption>With My Classmates</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/NAJIY.jpeg" alt="Selfie"><figcaption>Selfie</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/rayakecil.jpeg" alt="Eid Mubarak When I was Kids"><figcaption>Eid Mubarak When Kids</figcaption></figure>
+        <figure class="polaroid pop-item"><img src="images/kfc.jpeg" alt="Eating KFC After Exam"><figcaption>KFC After Exam</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="song">
+      <h2>My <span>favorite song</span></h2>
+      <div class="song-card pop-item">
+        <div class="vinyl-wrap">
+          <div class="vinyl" aria-hidden="true">
+            <div class="vinyl-label"></div>
+          </div>
+          <span class="vinyl-note">&#9835; Now Spinning</span>
+        </div>
+        <div class="spotify-box">
+          <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/7aSyG7cskkG3zhfO2JLxq3?utm_source=generator&si=a7c0949fc3a344ba" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <h2>My <span>video</span></h2>
+      <div class="video-grid">
+  <figure class="polaroid pop-item">
+    <video controls preload="metadata"><source src="media/event.mp4#t=0.5" type="video/mp4">Your browser does not support video.</video>
+    <figcaption>Event Highlight</figcaption>
+  </figure>
+  <figure class="polaroid pop-item">
+    <video controls preload="metadata"><source src="media/video.mp4#t=0.5" type="video/mp4">Your browser does not support video.</video>
+    <figcaption>Personal Clip</figcaption>
+  </figure>
+</div>
+    </section>
+  </main>
+
+  <button class="tool-btn" id="topbtn" type="button">&uarr; Top</button>
+  <footer>
+    <p>&copy; 2026 NAJIY BADHRUL BIN ISMAIL (UiTM ID: 2024291732). This website was built by myself using a text editor for the IMD318 assignment, UiTM.</p>
+    <p>Contact: <a href="mailto:2024291732@student.uitm.edu.my">2024291732@student.uitm.edu.my</a> &middot; <a href="tel:+60104690024">+60 10-469 0024</a></p>
+    <p>Created: 20 November 2026 &middot; Last updated: <span id="updated">-</span></p>
+  </footer>
+
+  <div id="lightbox"><img src="" alt="Enlarged photo"></div>
+  <audio id="bgm" src="media/lagu.mp3" loop></audio>
+  <button class="tool-btn" id="music" type="button">&#9834; Music: OFF</button>
+
+  <script>
+function updateClock() {
+  const el = document.getElementById("clock");
+  if (el) el.textContent = new Date().toLocaleTimeString("en-MY");
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const upd = document.getElementById("updated");
+if (upd) upd.textContent = new Date(document.lastModified).toLocaleDateString("en-GB");
+
+const root = document.documentElement;
+try { if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark"; } catch (e) {}
+document.getElementById("themeBtn")?.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+
+try { if (localStorage.getItem("textOnly") === "1") document.body.classList.add("text-only"); } catch (e) {}
+document.getElementById("textBtn")?.addEventListener("click", () => {
+  const on = document.body.classList.toggle("text-only");
+  try { localStorage.setItem("textOnly", on ? "1" : "0"); } catch (e) {}
+});
+
+const toast = document.getElementById("toast");
+if (toast) { setTimeout(() => toast.classList.add("show"), 500); setTimeout(() => toast.classList.remove("show"), 3500); }
+
+const bar = document.getElementById("progress"), topBtn = document.getElementById("topbtn");
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (bar) bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  if (topBtn) topBtn.style.display = scrollY > 400 ? "block" : "none";
+});
+topBtn?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.1 });
+document.querySelectorAll("main section").forEach(s => { s.classList.add("reveal"); io.observe(s); });
+document.querySelectorAll(".pop-item").forEach((el, idx) => {
+  el.style.transitionDelay = (idx % 6) * 75 + "ms";
+  io.observe(el);
+});
+
+const lb = document.getElementById("lightbox");
+document.querySelectorAll(".grid img").forEach(img => img.addEventListener("click", () => {
+  lb.querySelector("img").src = img.src; lb.classList.add("open");
+}));
+lb?.addEventListener("click", () => lb.classList.remove("open"));
+
+const bgm = document.getElementById("bgm"), mus = document.getElementById("music");
+mus?.addEventListener("click", () => {
+  if (bgm.paused) { bgm.play(); mus.textContent = "♪ Music: ON"; } else { bgm.pause(); mus.textContent = "♪ Music: OFF"; }
+});
+
+document.querySelectorAll('a[href$=".html"]').forEach(link => {
+  link.addEventListener('click', function (e) {
+    const target = this.getAttribute('href');
+    if (!target || this.target === '_blank') return;
+    e.preventDefault();
+    document.body.classList.add('page-exit');
+    setTimeout(() => { window.location.href = target; }, 240);
+  });
+});
+
+  </script>
+</body>
+</html>
